@@ -31,7 +31,7 @@
     const panel = document.createElement('div');
     panel.id = 'cg-bulk-delete-panel';
 
-    panel.innerHTML = \`
+    panel.innerHTML = `
         <div class="cg-header">
             <div>
                 <div class="cg-title">ChatGPT Bulk Delete</div>
@@ -92,7 +92,7 @@
         </div>
 
         <div id="cg-status" class="cg-status">Ready. Run a fast scan to begin.</div>
-    \`;
+    `;
 
     // --------------------------------------------------
     // FLOATING REOPEN BUTTON
@@ -104,7 +104,7 @@
     reopenButton.setAttribute('aria-label', 'Open ChatGPT Bulk Delete');
     reopenButton.title = 'Open ChatGPT Bulk Delete';
 
-    reopenButton.innerHTML = \`
+    reopenButton.innerHTML = `
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
             aria-hidden="true">
@@ -114,7 +114,7 @@
             <path d="M10 11v5"/>
             <path d="M14 11v5"/>
         </svg>
-    \`;
+    `;
 
     // --------------------------------------------------
     // CSS
@@ -122,7 +122,7 @@
 
     const css = document.createElement('style');
 
-    css.textContent = \`
+    css.textContent = `
         #cg-bulk-delete-panel {
             position: fixed;
             top: 18px;
@@ -466,7 +466,7 @@
                 bottom: 14px;
             }
         }
-    \`;
+    `;
 
     document.head.appendChild(css);
     document.body.appendChild(panel);
@@ -496,7 +496,7 @@
     function setStatus(message, type = '') {
         const status = panel.querySelector('#cg-status');
         status.textContent = message;
-        status.className = \`cg-status \${type}\`;
+        status.className = `cg-status ${type}`;
     }
 
     function getConversations() {
@@ -693,7 +693,7 @@
         const oldHeight = scroller.scrollHeight;
 
         setStatus(
-            \`Loading another conversation batch...\\nCurrently found: \${oldCount}\`,
+            `Loading another conversation batch...\nCurrently found: ${oldCount}`,
             'warning'
         );
 
@@ -812,11 +812,11 @@
                 }
 
                 throw new Error(
-                    \`Conversation not found in loaded sidebar history: \${title}\`
+                    `Conversation not found in loaded sidebar history: ${title}`
                 );
             }
 
-            throw new Error(\`Could not locate conversation: \${title}\`);
+            throw new Error(`Could not locate conversation: ${title}`);
         } catch (error) {
             restore();
             throw error;
@@ -847,7 +847,7 @@
 
         if (buttons.length !== 1) {
             throw new Error(
-                \`Could not safely identify the chat actions button (found \${buttons.length}).\`
+                `Could not safely identify the chat actions button (found ${buttons.length}).`
             );
         }
 
@@ -959,16 +959,16 @@
                 .map(item => item.innerText.trim())
                 .filter(Boolean);
 
-            return \`Menu labelled by "\${menu.getAttribute('aria-labelledby') || '(none)'}": \${items.join(', ')}\`;
+            return `Menu labelled by "${menu.getAttribute('aria-labelledby') || '(none)'}": ${items.join(', ')}`;
         });
 
         return [
-            \`Button ID: \${actionsButton?.id || '(none)'}\`,
-            \`aria-expanded: \${actionsButton?.getAttribute('aria-expanded') || '(none)'}\`,
-            \`data-state: \${actionsButton?.getAttribute('data-state') || '(none)'}\`,
-            \`Open menus found: \${openMenus.length}\`,
+            `Button ID: ${actionsButton?.id || '(none)'}`,
+            `aria-expanded: ${actionsButton?.getAttribute('aria-expanded') || '(none)'}`,
+            `data-state: ${actionsButton?.getAttribute('data-state') || '(none)'}`,
+            `Open menus found: ${openMenus.length}`,
             ...menuInfo
-        ].join('\\n');
+        ].join('\n');
     }
 
     async function waitForMenu(actionsButton, timeout = 5000) {
@@ -989,7 +989,7 @@
                 if (deleteItem) return deleteItem;
 
                 throw new Error(
-                    'MENU OPENED, BUT DELETE OPTION WAS NOT FOUND.\\n' +
+                    'MENU OPENED, BUT DELETE OPTION WAS NOT FOUND.\n' +
                     menuDiagnostics(actionsButton)
                 );
             }
@@ -998,7 +998,7 @@
         }
 
         throw new Error(
-            'MENU OPEN FAILED: ChatGPT did not open the three-dot menu.\\n' +
+            'MENU OPEN FAILED: ChatGPT did not open the three-dot menu.\n' +
             menuDiagnostics(actionsButton)
         );
     }
@@ -1012,7 +1012,7 @@
             await sleep(100);
         }
 
-        throw new Error(\`Timed out waiting for \${description}.\`);
+        throw new Error(`Timed out waiting for ${description}.`);
     }
 
     function getConfirmationButton(title) {
@@ -1103,12 +1103,12 @@
         );
 
         panel.querySelector('#cg-total').textContent = searchTerm
-            ? \`\${filteredConversations.length} of \${conversations.length}\`
-            : \`\${conversations.length} found\`;
+            ? `${filteredConversations.length} of ${conversations.length}`
+            : `${conversations.length} found`;
 
         panel.querySelector('#cg-count').textContent = selected.size;
         panel.querySelector('#cg-selected-total').textContent =
-            \`\${selected.size} selected\`;
+            `${selected.size} selected`;
 
         list.innerHTML = '';
         selectedList.innerHTML = '';
@@ -1186,11 +1186,11 @@
             render();
 
             setStatus(
-                \`Fast scan completed.\\nFound \${found.size} currently loaded conversations.\`,
+                `Fast scan completed.\nFound ${found.size} currently loaded conversations.`,
                 'success'
             );
         } catch (error) {
-            setStatus(\`Fast scan failed:\\n\${error.message}\`, 'error');
+            setStatus(`Fast scan failed:\n${error.message}`, 'error');
         } finally {
             scanning = false;
             render();
@@ -1229,7 +1229,7 @@
             let completed = false;
 
             setStatus(
-                \`Starting full history scan...\\nFound \${discovered.size} conversations.\`,
+                `Starting full history scan...\nFound ${discovered.size} conversations.`,
                 'warning'
             );
 
@@ -1280,9 +1280,9 @@
                     await sleep(500);
 
                     setStatus(
-                        \`Scanning conversation history...\\n\` +
-                        \`Batches loaded: \${batchClicks}\\n\` +
-                        \`Conversations found: \${discovered.size}\`,
+                        `Scanning conversation history...\n` +
+                        `Batches loaded: ${batchClicks}\n` +
+                        `Conversations found: ${discovered.size}`,
                         'warning'
                     );
 
@@ -1316,24 +1316,24 @@
 
             if (completed) {
                 setStatus(
-                    \`Full history scan completed.\\n\` +
-                    \`Batches loaded: \${batchClicks}\\n\` +
-                    \`Total conversations found: \${discovered.size}\`,
+                    `Full history scan completed.\n` +
+                    `Batches loaded: ${batchClicks}\n` +
+                    `Total conversations found: ${discovered.size}`,
                     'success'
                 );
             } else if (batchClicks >= 500) {
                 setStatus(
-                    \`Safety limit reached.\\n\` +
-                    \`Batches loaded: \${batchClicks}\\n\` +
-                    \`Conversations found: \${discovered.size}\\n\` +
-                    \`Run another full history scan to continue.\`,
+                    `Safety limit reached.\n` +
+                    `Batches loaded: ${batchClicks}\n` +
+                    `Conversations found: ${discovered.size}\n` +
+                    `Run another full history scan to continue.`,
                     'warning'
                 );
             } else {
                 setStatus(
-                    \`Scan limit reached.\\n\` +
-                    \`Conversations found: \${discovered.size}\\n\` +
-                    \`The scan did not confirm that the entire history was loaded.\`,
+                    `Scan limit reached.\n` +
+                    `Conversations found: ${discovered.size}\n` +
+                    `The scan did not confirm that the entire history was loaded.`,
                     'warning'
                 );
             }
@@ -1342,8 +1342,8 @@
             render();
 
             setStatus(
-                \`Full history scan stopped safely.\\n\` +
-                \`Conversations found so far: \${discovered.size}\\n\\n\` +
+                `Full history scan stopped safely.\n` +
+                `Conversations found so far: ${discovered.size}\n\n` +
                 error.message,
                 'error'
             );
@@ -1419,8 +1419,8 @@
         if (running || scanning || selected.size === 0) return;
 
         const confirmed = window.confirm(
-            \`You are about to delete \${selected.size} conversations.\\n\\n\` +
-            'This action cannot be undone.\\n\\nContinue?'
+            `You are about to delete ${selected.size} conversations.\n\n` +
+            'This action cannot be undone.\n\nContinue?'
         );
 
         if (!confirmed) return;
@@ -1443,7 +1443,7 @@
                 const [url, title] = queue[i];
 
                 setStatus(
-                    \`Deleting \${i + 1} of \${queue.length}...\\n\${title}\`,
+                    `Deleting ${i + 1} of ${queue.length}...\n${title}`,
                     'warning'
                 );
 
@@ -1454,19 +1454,19 @@
                     render();
 
                     setStatus(
-                        \`Deleted \${successful} of \${queue.length}.\\n\${title}\`,
+                        `Deleted ${successful} of ${queue.length}.\n${title}`,
                         'success'
                     );
                 } catch (error) {
                     failed++;
 
                     const reason = error?.message || String(error);
-                    failures.push(\`\${title}: \${reason}\`);
+                    failures.push(`${title}: ${reason}`);
 
                     console.error('[ChatGPT Bulk Delete v2.9.3]', title, error);
 
                     setStatus(
-                        \`Could not delete:\\n\${title}\\n\${reason}\`,
+                        `Could not delete:\n${title}\n${reason}`,
                         'error'
                     );
                 }
@@ -1475,7 +1475,7 @@
 
                 if (successful > 0 && successful % 5 === 0) {
                     setStatus(
-                        \`Deleted \${successful} conversations.\\nTaking a 15-second safety pause...\`,
+                        `Deleted ${successful} conversations.\nTaking a 15-second safety pause...`,
                         'warning'
                     );
 
@@ -1494,16 +1494,16 @@
             const remaining = selected.size;
 
             let summary =
-                \`\${stopped ? 'Deletion stopped.' : 'Deletion process completed.'}\\n\` +
-                \`Successfully deleted: \${successful}\\n\` +
-                \`Failed: \${failed}\\n\` +
-                \`Remaining selected: \${remaining}\`;
+                `${stopped ? 'Deletion stopped.' : 'Deletion process completed.'}\n` +
+                `Successfully deleted: ${successful}\n` +
+                `Failed: ${failed}\n` +
+                `Remaining selected: ${remaining}`;
 
             if (failures.length) {
-                summary += '\\n\\nFailure details:\\n' +
+                summary += '\n\nFailure details:\n' +
                     failures.map((failure, index) =>
-                        \`\${index + 1}. \${failure}\`
-                    ).join('\\n');
+                        `${index + 1}. ${failure}`
+                    ).join('\n');
             }
 
             setStatus(
@@ -1536,7 +1536,7 @@
 
         render();
         setStatus(
-            \`Selected all \${conversationCache.size} scanned conversations.\`,
+            `Selected all ${conversationCache.size} scanned conversations.`,
             'success'
         );
     });
