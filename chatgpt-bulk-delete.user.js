@@ -2,7 +2,9 @@
 // ==UserScript==
 // @name         ChatGPT Bulk Delete
 // @namespace    chatgpt-bulk-delete
-// @version      2.9.3
+// @version      2.9.4
+// @updateURL    https://raw.githubusercontent.com/PenguinSoupX/chatgpt-bulk-delete/master/chatgpt-bulk-delete.user.js
+// @downloadURL  https://raw.githubusercontent.com/PenguinSoupX/chatgpt-bulk-delete/master/chatgpt-bulk-delete.user.js
 // @description  Searchable conversation list with pagination-aware full-history scanning and safe bulk deletion.
 // @match        https://chatgpt.com/*
 // @grant        none
@@ -11,8 +13,8 @@
 (() => {
     'use strict';
 
-    if (window.__chatGPTBulkDeleteV293) return;
-    window.__chatGPTBulkDeleteV293 = true;
+    if (window.__chatGPTBulkDeleteV294) return;
+    window.__chatGPTBulkDeleteV294 = true;
 
     const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -39,7 +41,7 @@
                 <div class="cg-subtitle">Manage your conversations</div>
             </div>
             <div class="cg-header-actions">
-                <span class="cg-version">v2.9.3</span>
+                <span class="cg-version">v2.9.4</span>
                 <button id="cg-close" class="cg-close"
                     title="Hide Bulk Delete" aria-label="Hide Bulk Delete">×</button>
             </div>
@@ -560,7 +562,7 @@
     }
 
     // --------------------------------------------------
-    // SHOW MORE PAGINATION HELPERS - NEW IN V2.9.3
+    // SHOW MORE PAGINATION HELPERS - NEW IN V2.9.4
     // --------------------------------------------------
 
     function findShowMoreButton(scroller) {
@@ -1464,7 +1466,7 @@
                     const reason = error?.message || String(error);
                     failures.push(`${title}: ${reason}`);
 
-                    console.error('[ChatGPT Bulk Delete v2.9.3]', title, error);
+                    console.error('[ChatGPT Bulk Delete v2.9.4]', title, error);
 
                     setStatus(
                         `Could not delete:\n${title}\n${reason}`,
